@@ -1,0 +1,26 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class ImageButton extends StatelessWidget {
+  final String imagePath;
+  final VoidCallback onTap;
+
+  const ImageButton({
+    super.key,
+    required this.imagePath,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Image.asset(
+        imagePath,
+        width: 160.w,
+        height: 60.h,
+        fit: BoxFit.contain,
+      ),
+    );
+  }
+}
